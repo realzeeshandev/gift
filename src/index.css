@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+@custom-variant night (.night-mode &);
+
+:root {
+  color-scheme: light;
+  font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  background: #fff7f9;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #fff7f9;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(244, 174, 203, 0.55);
+  color: #553044;
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(255, 246, 249, 0.34));
+  box-shadow: 0 30px 100px rgba(174, 104, 131, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+
+.night-mode .glass-panel {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.06));
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.animate-dream-gradient {
+  background-size: 220% 220%;
+  animation: dream-gradient 16s ease-in-out infinite;
+}
+
+.perspective-luxury {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.candle-stripes {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0 9px, rgba(255, 255, 255, 0) 9px 18px), linear-gradient(180deg, #f7b1ca, #cf6f90);
+}
+
+.flame {
+  filter: drop-shadow(0 0 14px rgba(255, 199, 101, 0.95)) drop-shadow(0 0 28px rgba(247, 143, 184, 0.75));
+  transform-origin: 50% 90%;
+}
+
+@keyframes dream-gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
